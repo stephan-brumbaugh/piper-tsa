@@ -75,6 +75,7 @@ h1,h2,h3{font-family:Archivo,Inter,sans-serif;letter-spacing:-.02em;line-height:
 .arch b{display:block;font-family:Archivo,sans-serif;font-size:16px}
 .arch small{font-size:13px;opacity:.8}
 .new{font:600 13px Inter,sans-serif;color:var(--purple2);background:var(--redbg);border-radius:99px;padding:2px 8px;margin-left:6px}
+.editlink{display:inline-block;margin-top:14px;font-size:14px;font-weight:600;color:var(--purple2)}
 .pager{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
 .pager button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--sheet);color:var(--ink);cursor:pointer}
 .pager button:hover:not(:disabled){border-color:var(--purple2)}
@@ -103,6 +104,7 @@ h1,h2,h3{font-family:Archivo,Inter,sans-serif;letter-spacing:-.02em;line-height:
       <h2>Archive</h2>
       <p>Newest meeting on top. Tap any date to open it.</p>
       <ul class="arch" id="arch"></ul>
+      <a class="editlink" href="edit.html">Add or edit agendas</a>
     </aside>
   </div>
 </main>
@@ -110,49 +112,14 @@ h1,h2,h3{font-family:Archivo,Inter,sans-serif;letter-spacing:-.02em;line-height:
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
 {
-/* ===== ADD NEW AGENDAS HERE =====
-   Put the newest meeting FIRST in this list. It becomes the default view
-   and the top of the archive. id = YYYY-MM-DD. */
-const AGENDAS = [
-  {
-    id: '2026-12-04',
-    date: 'Friday, December 4, 2026',
-    title: 'Chapter Meeting',
-    form: { url: 'https://forms.gle/36DCVyhwVjNQLsKj6',
-            title: 'Fill out the chapter sign-up form',
-            text: 'Roster, shirt size, craft show sign-up and competition choices are all in this one form. Type the link or scan the code.' },
-    items: [
-      { title: 'Craft show sign-ups', tag: 'Top priority', hot: true,
-        text: 'Working the craft show is what pays for our registrations, so this is the most important ask today.',
-        slots: [
-          { when: 'Today after school', what: 'Biggest need. Setup help.', top: true },
-          { when: 'Sat, Dec 5 · 6:00–8:30/9:00 AM', what: 'Tomorrow morning crew' }
-        ],
-        ask: 'Check your times in the <b>sign-up form</b> before you leave.' },
-      { title: 'Official chapter roster', tag: 'Sign in',
-        text: 'Get every member officially on the roster.',
-        ask: 'Everyone: add your <b>full name</b> and grade.' },
-      { title: 'T-shirt design', tag: 'Volunteer needed',
-        text: 'We need someone to start working on a design for this year’s chapter shirts.',
-        ask: 'Who wants to take the lead on the design?' },
-      { title: 'T-shirt sizes', tag: 'Sign in',
-        text: 'Collect sizes so shirts can get ordered.',
-        ask: 'Write down your <b>shirt size</b> next to your name.' },
-      { title: 'Meeting with state reps & officers', tag: 'Tuesday, Dec 8',
-        text: 'Verify that the meeting with the state representatives and officers is still on for next Tuesday, and confirm the time.',
-        ask: 'Update: I’ve emailed <b>Mr. Miller</b> but haven’t heard back yet. Time to be confirmed.' },
-      { title: 'Competition choices', tag: 'Sign in',
-        text: 'Get a list of the competitive events each student wants to do.',
-        ask: 'List the <b>events</b> you’re interested in, top choice first.' }
-    ],
-    note: 'Before you leave today: fill out the sign-up form (link at the top). It covers the roster, shirt size, competition choices and craft show sign-up.'
-  }
-];
+/* Agendas live in agendas.json (newest first). Edit them with edit.html or by changing that file. */
+let AGENDAS = [];
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let doneMap = {};
 try { doneMap = JSON.parse(localStorage.getItem('tsaDone') || '{}'); } catch (e) {}
+const rich = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
 const saveDone = () => { try { localStorage.setItem('tsaDone', JSON.stringify(doneMap)); } catch (e) {} };
 
 function current() {
@@ -162,14 +129,16 @@ function current() {
 }
 
 function render() {
+  if (!AGENDAS.length) { $('#sheet').innerHTML = '<p>No agendas yet.</p>'; $('#arch').innerHTML = ''; return; }
   const idx = current(), a = AGENDAS[idx];
+  const L = a.link || a.form;
   const done = a.items.filter((_, j) => doneMap[a.id + ':' + j]).length;
   $('#sheet').innerHTML = `
     <div class="meta">
       <div><div class="date">${esc(a.date)}</div><h2>${esc(a.title)}</h2></div>
       <div class="prog">${done} of ${a.items.length} covered</div>
     </div>
-    ${a.form ? `<div class="formbox"><div><h3>${esc(a.form.title)}</h3><p>${esc(a.form.text)}</p><a class="go" href="${esc(a.form.url)}" target="_blank" rel="noopener">${esc(a.form.url.replace(/^https?:\/\//, ''))}</a></div><div class="qr" id="qr"></div></div>` : ''}
+    ${L && /^https?:\/\//.test(L.url || '') ? `<div class="formbox"><div><h3>${esc(L.title || 'Link')}</h3>${L.text ? `<p>${esc(L.text)}</p>` : ''}<a class="go" href="${esc(L.url)}" target="_blank" rel="noopener">${esc(L.url.replace(/^https?:\/\//, ''))}</a></div><div class="qr" id="qr"></div></div>` : ''}
     <ol class="items">${a.items.map((it, j) => {
       const key = a.id + ':' + j, on = !!doneMap[key];
       return `<li class="item${it.hot ? ' hot' : ''}${on ? ' done' : ''}">
@@ -177,8 +146,8 @@ function render() {
         <div>
           <h3>${esc(it.title)}${it.tag ? `<span class="tag${it.hot ? ' red' : ''}">${esc(it.tag)}</span>` : ''}</h3>
           ${it.text ? `<p>${esc(it.text)}</p>` : ''}
-          ${it.slots ? `<div class="slots">${it.slots.map(s => `<div class="slot${s.top ? ' top' : ''}"><strong>${esc(s.when)}</strong><span>${esc(s.what)}</span></div>`).join('')}</div>` : ''}
-          ${it.ask ? `<div class="ask">${it.ask}</div>` : ''}
+          ${it.slots && it.slots.length ? `<div class="slots">${it.slots.map(s => `<div class="slot${s.top ? ' top' : ''}"><strong>${esc(s.when)}</strong><span>${esc(s.what)}</span></div>`).join('')}</div>` : ''}
+          ${it.ask ? `<div class="ask">${rich(it.ask)}</div>` : ''}
           <label class="check"><input type="checkbox" id="c-${key}" data-k="${key}"${on ? ' checked' : ''}> Covered</label>
         </div>
       </li>`;
@@ -188,7 +157,7 @@ function render() {
       <button id="newer"${idx === 0 ? ' disabled' : ''}>← Newer</button>
       <button id="older"${idx === AGENDAS.length - 1 ? ' disabled' : ''}>Older →</button>
     </div>`;
-  if (a.form && window.qrcode) { try { const q = qrcode(0, 'M'); q.addData(a.form.url); q.make(); $('#qr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 0 }); } catch (e) {} }
+  if (L && /^https?:\/\//.test(L.url || '') && window.qrcode) { try { const q = qrcode(0, 'M'); q.addData(L.url); q.make(); $('#qr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 0 }); } catch (e) {} }
   $('#arch').innerHTML = AGENDAS.map((g, j) =>
     `<li><a href="#${g.id}"${j === idx ? ' aria-current="page"' : ''}><b>${esc(g.date)}${j === 0 ? '<span class="new">Latest</span>' : ''}</b><small>${esc(g.title)} · ${g.items.length} items</small></a></li>`).join('');
   $('#newer').onclick = () => { location.hash = AGENDAS[idx - 1].id; };
@@ -199,7 +168,11 @@ function render() {
   });
 }
 addEventListener('hashchange', () => { render(); window.scrollTo({ top: 0 }); });
-render();
+$('#sheet').innerHTML = '<p>Loading agendas…</p>';
+fetch('agendas.json?v=' + Date.now(), { cache: 'no-store' })
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(d => { AGENDAS = d.slice().sort((x, y) => y.id.localeCompare(x.id)); render(); })
+  .catch(() => { $('#sheet').innerHTML = '<p>Could not load the agendas. Refresh to try again.</p>'; });
 }
 </script>
 

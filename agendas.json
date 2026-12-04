@@ -1,0 +1,63 @@
+[
+  {
+    "id": "2026-12-04",
+    "date": "Friday, December 4, 2026",
+    "title": "Chapter Meeting",
+    "items": [
+      {
+        "title": "Craft show sign-ups",
+        "tag": "Top priority",
+        "hot": true,
+        "text": "Working the craft show is what pays for our registrations, so this is the most important ask today.",
+        "slots": [
+          {
+            "when": "Today after school",
+            "what": "Biggest need. Setup help.",
+            "top": true
+          },
+          {
+            "when": "Sat, Dec 5 · 6:00–8:30/9:00 AM",
+            "what": "Tomorrow morning crew"
+          }
+        ],
+        "ask": "Check your times in the **sign-up form** before you leave."
+      },
+      {
+        "title": "Official chapter roster",
+        "tag": "Sign in",
+        "text": "Get every member officially on the roster.",
+        "ask": "Everyone: add your **full name** and grade."
+      },
+      {
+        "title": "T-shirt design",
+        "tag": "Volunteer needed",
+        "text": "We need someone to start working on a design for this year’s chapter shirts.",
+        "ask": "Who wants to take the lead on the design?"
+      },
+      {
+        "title": "T-shirt sizes",
+        "tag": "Sign in",
+        "text": "Collect sizes so shirts can get ordered.",
+        "ask": "Write down your **shirt size** next to your name."
+      },
+      {
+        "title": "Meeting with state reps & officers",
+        "tag": "Tuesday, Dec 8",
+        "text": "Verify that the meeting with the state representatives and officers is still on for next Tuesday, and confirm the time.",
+        "ask": "Update: I’ve emailed **Mr. Miller** but haven’t heard back yet. Time to be confirmed."
+      },
+      {
+        "title": "Competition choices",
+        "tag": "Sign in",
+        "text": "Get a list of the competitive events each student wants to do.",
+        "ask": "List the **events** you’re interested in, top choice first."
+      }
+    ],
+    "note": "Before you leave today: fill out the sign-up form (link at the top). It covers the roster, shirt size, competition choices and craft show sign-up.",
+    "link": {
+      "url": "https://forms.gle/36DCVyhwVjNQLsKj6",
+      "title": "Fill out the chapter sign-up form",
+      "text": "Roster, shirt size, craft show sign-up and competition choices are all in this one form. Type the link or scan the code."
+    }
+  }
+]

@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="piper-tsa-logo.jpg">
+<title>Edit Piper TSA Agendas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--purple:#5b2a9e;--purple2:#6a35b5;--tint:#f5effd;--ink:#1d1a24;--muted:#5f5a6b;--line:#e3dcef;--bad:#b42318}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+.band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.head{border-top:6px solid var(--purple2);border-bottom:1px solid var(--line);padding-block:20px}
+.headin,.wrap{max-width:920px;margin:0 auto}
+.headin{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.headin img{width:64px;height:64px;object-fit:contain}
+.head h1{font-size:clamp(26px,4vw,36px);color:var(--purple2)}
+.head a{color:var(--purple2);font-weight:600;font-size:15px}
+.wrap{padding-block:24px 64px;display:grid;gap:20px}
+.panel{border:1px solid var(--line);border-radius:14px;padding:20px}
+.panel h2{font-size:20px;margin-bottom:12px}
+.hint{color:var(--muted);font-size:14px;margin:4px 0 0}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
+input[type=text],input[type=date],input[type=url],input[type=password],textarea,select{width:100%;font:16px Inter,sans-serif;padding:10px 12px;border:1px solid #cfc6de;border-radius:10px;background:#fff;color:var(--ink)}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--purple2);outline-offset:1px;border-color:var(--purple2)}
+textarea{min-height:70px;resize:vertical}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.field{margin-bottom:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.inline{display:flex;align-items:center;gap:8px;font-weight:500;font-size:15px;margin:0}
+.inline input{width:20px;height:20px;accent-color:var(--purple2)}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--purple2)}
+button.primary{background:var(--purple2);border-color:var(--purple2);color:#fff}
+button.primary:hover{background:var(--purple)}
+button.danger{color:var(--bad)}
+button.small{min-height:36px;padding:0 10px;font-size:14px}
+button:disabled{opacity:.5;cursor:default}
+.item{border:1px solid var(--line);border-left:4px solid var(--purple2);border-radius:12px;padding:16px;margin-bottom:14px;background:#fff}
+.item.hot{background:var(--tint)}
+.itemhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.itemhead h3{font-size:18px;color:var(--purple2)}
+.slot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto auto;gap:8px;align-items:center;margin-bottom:8px}
+.status{padding:12px 14px;border-radius:10px;background:var(--tint);font-size:15px}
+.status.err{background:#fdecea;color:var(--bad)}
+.status:empty{display:none}
+.sticky{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);padding-block:12px;margin-top:8px}
+details summary{cursor:pointer;font-weight:600;color:var(--purple2)}
+ol{padding-left:20px;margin:8px 0 0}
+@media(max-width:600px){.slot{grid-template-columns:minmax(0,1fr) auto}.slot input[type=text]{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header class="head band">
+  <div class="headin">
+    <img src="piper-tsa-logo.jpg" alt="Piper TSA logo">
+    <div>
+      <h1>Edit Agendas</h1>
+      <a href="./">← Back to the agendas</a>
+    </div>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap">
+
+    <section class="panel" id="keyPanel">
+      <h2>1. Connect to GitHub</h2>
+      <div class="field">
+        <label for="token">GitHub access token</label>
+        <input type="password" id="token" autocomplete="off" placeholder="github_pat_…">
+        <p class="hint">Needed only to save. It stays in this browser and is sent only to GitHub.</p>
+      </div>
+      <div class="row">
+        <label class="inline"><input type="checkbox" id="remember"> Remember on this device</label>
+        <button class="small" id="forget">Forget token</button>
+      </div>
+      <details style="margin-top:12px">
+        <summary>How to get a token (one time, about 2 minutes)</summary>
+        <ol>
+          <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a>.</li>
+          <li>Name it "Piper TSA agendas" and pick an expiration date.</li>
+          <li>Under <b>Repository access</b>, choose <b>Only select repositories</b> and pick <b>piper-tsa</b>.</li>
+          <li>Under <b>Permissions → Repository permissions</b>, set <b>Contents</b> to <b>Read and write</b>.</li>
+          <li>Click <b>Generate token</b>, copy it, and paste it above.</li>
+        </ol>
+      </details>
+    </section>
+
+    <section class="panel">
+      <h2>2. Pick an agenda</h2>
+      <div class="row">
+        <select id="pick" style="flex:1 1 260px"></select>
+        <button id="newBtn">Start a new agenda</button>
+      </div>
+      <p class="hint">Agendas are sorted by date, so the newest meeting always shows first on the site.</p>
+    </section>
+
+    <section class="panel">
+      <h2>3. Agenda details</h2>
+      <div class="grid2">
+        <div class="field"><label for="date">Meeting date</label><input type="date" id="date"></div>
+        <div class="field"><label for="title">Meeting title</label><input type="text" id="title" placeholder="Chapter Meeting"></div>
+      </div>
+      <div class="field"><label for="note">Reminder at the bottom (optional)</label><textarea id="note" placeholder="Before you leave today: …"></textarea></div>
+      <details>
+        <summary>Link box with QR code (optional)</summary>
+        <div style="margin-top:12px">
+          <div class="field"><label for="lurl">Link</label><input type="url" id="lurl" placeholder="https://forms.gle/…"></div>
+          <div class="grid2">
+            <div class="field"><label for="ltitle">Heading</label><input type="text" id="ltitle" placeholder="Fill out the sign-up form"></div>
+            <div class="field"><label for="ltext">Short description</label><input type="text" id="ltext"></div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <section class="panel">
+      <h2>4. Agenda items</h2>
+      <div id="items"></div>
+      <button id="addItem">+ Add item</button>
+    </section>
+
+    <div class="sticky">
+      <div class="row">
+        <button class="primary" id="save">Save to website</button>
+        <button class="danger" id="del">Delete this agenda</button>
+      </div>
+      <p class="status" id="status" role="status"></p>
+    </div>
+  </div>
+</main>
+
+<script>
+{
+const OWNER = 'stephan-brumbaugh', REPO = 'piper-tsa', PATH = 'agendas.json', BRANCH = 'main';
+const API = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${PATH}`;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let agendas = [], editingId = null, items = [];
+
+// ---- token ----
+try { const t = localStorage.getItem('tsaToken'); if (t) { $('#token').value = t; $('#remember').checked = true; } } catch (e) {}
+const token = () => $('#token').value.trim();
+$('#forget').onclick = () => { $('#token').value = ''; $('#remember').checked = false; try { localStorage.removeItem('tsaToken'); } catch (e) {} say('Token removed from this browser.'); };
+function keepToken() { try { if ($('#remember').checked && token()) localStorage.setItem('tsaToken', token()); else localStorage.removeItem('tsaToken'); } catch (e) {} }
+
+function say(msg, err) { const s = $('#status'); s.textContent = msg; s.className = 'status' + (err ? ' err' : ''); }
+
+// ---- base64 for UTF-8 ----
+const enc = str => { const b = new TextEncoder().encode(str); let s = ''; b.forEach(x => s += String.fromCharCode(x)); return btoa(s); };
+const dec = b64 => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\n/g, '')), c => c.charCodeAt(0)));
+
+async function ghGet() {
+  const r = await fetch(API + '?ref=' + BRANCH + '&t=' + Date.now(), { headers: { Authorization: 'Bearer ' + token(), Accept: 'application/vnd.github+json' }, cache: 'no-store' });
+  if (r.status === 401) throw new Error('GitHub did not accept the token. Check that it was copied fully and has not expired.');
+  if (r.status === 404) throw new Error('GitHub could not find the agendas file with this token. Make sure the token has access to the piper-tsa repository.');
+  if (!r.ok) throw new Error('GitHub error ' + r.status + '.');
+  const j = await r.json();
+  return { sha: j.sha, data: JSON.parse(dec(j.content)) };
+}
+
+async function load() {
+  try {
+    if (token()) { agendas = (await ghGet()).data; }
+    else { const r = await fetch('agendas.json?v=' + Date.now(), { cache: 'no-store' }); agendas = await r.json(); }
+  } catch (e) { say(e.message, true); try { const r = await fetch('agendas.json?v=' + Date.now()); agendas = await r.json(); } catch (_) { agendas = []; } }
+  agendas.sort((a, b) => b.id.localeCompare(a.id));
+  fillPick();
+  startNew();
+}
+
+function fillPick(sel) {
+  $('#pick').innerHTML = '<option value="">— Choose an agenda to edit —</option>' +
+    agendas.map(a => `<option value="${esc(a.id)}"${a.id === sel ? ' selected' : ''}>${esc(a.date)} · ${esc(a.title)}</option>`).join('');
+}
+
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const longDate = iso => { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }); };
+const blankItem = () => ({ title: '', tag: '', hot: false, text: '', ask: '', slots: [] });
+
+function startNew() {
+  editingId = null; $('#pick').value = '';
+  $('#date').value = today(); $('#title').value = 'Chapter Meeting'; $('#note').value = '';
+  $('#lurl').value = ''; $('#ltitle').value = ''; $('#ltext').value = '';
+  items = [blankItem()]; drawItems(); $('#del').disabled = true;
+}
+
+function openAgenda(id) {
+  const a = agendas.find(x => x.id === id); if (!a) return startNew();
+  editingId = id;
+  $('#date').value = id.slice(0, 10); $('#title').value = a.title || ''; $('#note').value = a.note || '';
+  const L = a.link || a.form || {};
+  $('#lurl').value = L.url || ''; $('#ltitle').value = L.title || ''; $('#ltext').value = L.text || '';
+  items = JSON.parse(JSON.stringify(a.items || [])).map(it => Object.assign(blankItem(), it, { slots: it.slots || [] }));
+  drawItems(); $('#del').disabled = false; say('');
+}
+
+$('#pick').onchange = e => e.target.value ? openAgenda(e.target.value) : startNew();
+$('#newBtn').onclick = () => { startNew(); say('New agenda started. Fill it in and click Save.'); };
+
+// ---- items editor ----
+function drawItems() {
+  $('#items').innerHTML = items.map((it, i) => `
+    <div class="item${it.hot ? ' hot' : ''}" data-i="${i}">
+      <div class="itemhead">
+        <h3>Item ${i + 1}</h3>
+        <div class="row">
+          <button class="small" data-act="up"${i === 0 ? ' disabled' : ''} aria-label="Move up">↑</button>
+          <button class="small" data-act="down"${i === items.length - 1 ? ' disabled' : ''} aria-label="Move down">↓</button>
+          <button class="small danger" data-act="rm">Remove</button>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label for="t${i}">Title</label><input type="text" id="t${i}" data-f="title" value="${esc(it.title)}"></div>
+        <div class="field"><label for="g${i}">Tag (optional)</label><input type="text" id="g${i}" data-f="tag" value="${esc(it.tag)}" placeholder="Sign in, Volunteer needed…"></div>
+      </div>
+      <div class="field"><label for="x${i}">Description</label><textarea id="x${i}" data-f="text">${esc(it.text)}</textarea></div>
+      <div class="field"><label for="a${i}">What students should do (optional)</label><input type="text" id="a${i}" data-f="ask" value="${esc(it.ask)}"><p class="hint">Put **double stars** around words to make them bold.</p></div>
+      <label class="inline" style="margin-bottom:12px"><input type="checkbox" id="h${i}" data-f="hot"${it.hot ? ' checked' : ''}> Highlight as top priority</label>
+      <div>
+        <label>Time slots (optional)</label>
+        ${it.slots.map((s, k) => `<div class="slot" data-k="${k}">
+          <input type="text" data-s="when" value="${esc(s.when)}" placeholder="When" aria-label="When">
+          <input type="text" data-s="what" value="${esc(s.what)}" placeholder="Details" aria-label="Details">
+          <label class="inline"><input type="checkbox" data-s="top"${s.top ? ' checked' : ''}> Biggest need</label>
+          <button class="small danger" data-act="rmslot" aria-label="Remove time slot">✕</button>
+        </div>`).join('')}
+        <button class="small" data-act="addslot">+ Add time slot</button>
+      </div>
+    </div>`).join('');
+}
+
+$('#items').addEventListener('input', e => {
+  const card = e.target.closest('.item'); if (!card) return;
+  const it = items[+card.dataset.i];
+  if (e.target.dataset.f) { it[e.target.dataset.f] = e.target.type === 'checkbox' ? e.target.checked : e.target.value; if (e.target.dataset.f === 'hot') card.classList.toggle('hot', e.target.checked); }
+  if (e.target.dataset.s) { const s = it.slots[+e.target.closest('.slot').dataset.k]; s[e.target.dataset.s] = e.target.type === 'checkbox' ? e.target.checked : e.target.value; }
+});
+$('#items').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const i = +b.closest('.item').dataset.i, it = items[i];
+  const act = b.dataset.act;
+  if (act === 'up') [items[i - 1], items[i]] = [items[i], items[i - 1]];
+  if (act === 'down') [items[i + 1], items[i]] = [items[i], items[i + 1]];
+  if (act === 'rm') items.splice(i, 1);
+  if (act === 'addslot') it.slots.push({ when: '', what: '', top: false });
+  if (act === 'rmslot') it.slots.splice(+b.closest('.slot').dataset.k, 1);
+  drawItems();
+});
+$('#addItem').onclick = () => { items.push(blankItem()); drawItems(); $('#t' + (items.length - 1)).focus(); };
+
+// ---- build + save ----
+function build() {
+  const d = $('#date').value;
+  if (!d) throw new Error('Pick a meeting date.');
+  const clean = items.filter(it => it.title.trim()).map(it => {
+    const o = { title: it.title.trim() };
+    if (it.tag.trim()) o.tag = it.tag.trim();
+    if (it.hot) o.hot = true;
+    if (it.text.trim()) o.text = it.text.trim();
+    const slots = it.slots.filter(s => (s.when || '').trim()).map(s => Object.assign({ when: s.when.trim(), what: (s.what || '').trim() }, s.top ? { top: true } : {}));
+    if (slots.length) o.slots = slots;
+    if (it.ask.trim()) o.ask = it.ask.trim();
+    return o;
+  });
+  if (!clean.length) throw new Error('Add at least one item with a title.');
+  const a = { id: d, date: longDate(d), title: $('#title').value.trim() || 'Chapter Meeting', items: clean };
+  const url = $('#lurl').value.trim();
+  if (url) {
+    if (!/^https?:\/\//.test(url)) throw new Error('The link must start with https://');
+    a.link = { url, title: $('#ltitle').value.trim() || 'Open the link', text: $('#ltext').value.trim() };
+  }
+  if ($('#note').value.trim()) a.note = $('#note').value.trim();
+  return a;
+}
+
+async function commit(mutate, message) {
+  if (!token()) throw new Error('Paste your GitHub access token in step 1 first.');
+  keepToken();
+  const { sha, data } = await ghGet();
+  const next = mutate(data).sort((x, y) => y.id.localeCompare(x.id));
+  const r = await fetch(API, {
+    method: 'PUT',
+    headers: { Authorization: 'Bearer ' + token(), Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' },
+    body: JSON.stringify({ message, content: enc(JSON.stringify(next, null, 2) + '\n'), sha, branch: BRANCH })
+  });
+  if (r.status === 409) throw new Error('Someone else just saved a change. Click Save again.');
+  if (r.status === 403 || r.status === 404) throw new Error('GitHub refused to save. Make sure the token has Contents set to Read and write for piper-tsa.');
+  if (!r.ok) throw new Error('GitHub error ' + r.status + ' while saving.');
+  agendas = next;
+}
+
+$('#save').onclick = async () => {
+  const btn = $('#save'); btn.disabled = true; say('Saving…');
+  try {
+    const a = build();
+    let id = a.id;
+    await commit(data => {
+      const rest = data.filter(x => x.id !== editingId);
+      if (rest.some(x => x.id === id)) { let n = 2; while (rest.some(x => x.id === a.id + '-' + n)) n++; id = a.id + '-' + n; }
+      a.id = id;
+      return rest.concat(a);
+    }, (editingId ? 'Update' : 'Add') + ' agenda for ' + a.date);
+    editingId = id; fillPick(id); $('#del').disabled = false;
+    say('Saved! The website updates in about 1–2 minutes. Refresh the agenda page after that.');
+  } catch (e) { say(e.message, true); }
+  btn.disabled = false;
+};
+
+let delArmed = false;
+$('#del').onclick = async () => {
+  if (!editingId) return;
+  if (!delArmed) { delArmed = true; $('#del').textContent = 'Click again to delete'; setTimeout(() => { delArmed = false; $('#del').textContent = 'Delete this agenda'; }, 4000); return; }
+  delArmed = false; $('#del').textContent = 'Delete this agenda'; say('Deleting…');
+  try {
+    const gone = agendas.find(x => x.id === editingId);
+    await commit(data => data.filter(x => x.id !== editingId), 'Delete agenda for ' + (gone ? gone.date : editingId));
+    fillPick(); startNew(); say('Deleted. The website updates in about 1–2 minutes.');
+  } catch (e) { say(e.message, true); }
+};
+
+$('#token').addEventListener('change', () => { keepToken(); if (token()) load(); });
+load();
+}
+</script>
+</body>
+</html>

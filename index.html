@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="piper-tsa-logo.jpg">
+<title>Piper TSA Agendas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday club work, upbeat but organized
+   IDEA a printed chapter meeting sheet clipped to a purple board, TSA stripe across the top
+   PICTURE the agenda itself on a clean white page, purple accents only
+   COLOUR white ground, near-black ink, one purple for highlights
+   TYPE Archivo 800 + Inter
+   LAYOUT laptop: purple header with logo, agenda sheet left, archive rail right; phone: header, sheet, archive below */
+:root,:root[data-theme],html{color-scheme:light !important;--bg:#ffffff;--purple:#5b2a9e;--purple2:#6a35b5;--sheet:#ffffff;--ink:#1d1a24;--muted:#5f5a6b;--line:#ebe6f2;--red:#6a35b5;--blue:#6a35b5;--redbg:#f5effd;--bluebg:#f5effd}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
+html,body{background:#fff !important;color:#1d1a24}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.head{background:var(--bg);color:var(--ink);border-top:6px solid var(--purple2);padding-top:28px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.headin{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.logo{width:108px;height:108px;border-radius:14px;background:#fff;padding:6px;flex:none}
+.logo img{width:100%;height:100%;object-fit:contain;display:block}
+.head h1{font-size:clamp(32px,4.4vw,48px);font-weight:800}
+.head h1{color:var(--purple2)}
+.head p{margin:6px 0 0;color:var(--muted);font-size:17px}
+.wrap{max-width:1240px;margin:0 auto;padding-block:32px 56px;display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:28px;align-items:start}
+.sheet{background:var(--sheet);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3vw,36px)}
+.meta{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--purple2);padding-bottom:14px;margin-bottom:8px}
+.meta h2{font-size:clamp(26px,3.2vw,36px)}
+.meta .date{color:var(--purple2);font-weight:600;font-size:16px;margin-bottom:4px}
+.prog{font-size:14px;color:var(--muted);white-space:nowrap}
+.items{list-style:none;margin:0;padding:0}
+.item{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;padding:20px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.num{font:800 30px/1 Archivo,sans-serif;color:var(--purple2);padding-top:2px}
+.item h3{font-size:21px;font-weight:700;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.item p{margin:6px 0 0;color:var(--muted)}
+.tag{font:600 13px/1 Inter,sans-serif;letter-spacing:0;padding:5px 9px;border-radius:99px;background:var(--bluebg);color:var(--blue);white-space:nowrap}
+.tag.red{background:var(--purple2);color:var(--sheet)}
+.arch a[aria-current] .new{background:#fff;color:var(--purple)}
+.ask{margin-top:10px;font-weight:500;color:var(--ink)}
+.ask b{color:var(--blue)}
+.item.hot{background:var(--redbg);border:1.5px solid var(--purple2);border-radius:14px;padding:20px 18px;margin:14px 0 6px}
+.item.hot .num{color:var(--red)}
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:10px;margin-top:12px}
+.slot{background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.slot strong{display:block;font-family:Archivo,sans-serif;font-size:18px}
+.slot span{font-size:14px;color:var(--muted)}
+.slot.top{border:2px solid var(--red)}
+.slot.top strong{color:var(--red)}
+.check{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14px;color:var(--muted);cursor:pointer;width:max-content}
+.check input{width:20px;height:20px;accent-color:var(--purple2)}
+.item.done h3{text-decoration:line-through;text-decoration-color:var(--purple2)}
+.note{margin-top:20px;padding:14px 16px;border-left:4px solid var(--blue);background:var(--bluebg);border-radius:0 10px 10px 0;font-size:15px}
+.formbox{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;background:var(--purple);color:#fff;border-radius:14px;padding:18px 20px;margin:16px 0 8px}
+.formbox h3{font-size:20px;color:#fff}
+.formbox p{margin:4px 0 12px;color:#e6dcf7;font-size:15px}
+.formbox a.go{display:inline-block;background:#fff;color:var(--purple);font:700 clamp(17px,2.4vw,22px)/1.2 Archivo,sans-serif;padding:10px 14px;border-radius:10px;text-decoration:none;overflow-wrap:anywhere}
+.formbox a.go:hover{background:#f5effd}
+.qr{width:116px;height:116px;background:#fff;padding:8px;border-radius:10px}
+.qr svg{width:100%;height:100%;display:block}
+.qr:empty{display:none}
+.rail{position:sticky;top:20px}
+.rail h2{font-size:22px;margin-bottom:4px}
+.rail p{margin:0 0 12px;font-size:14px;color:var(--muted)}
+.arch{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.arch a{display:block;text-decoration:none;color:var(--ink);background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.arch a:hover{border-color:var(--purple2)}
+.arch a[aria-current]{background:var(--purple);border-color:var(--purple);color:#fff}
+.arch b{display:block;font-family:Archivo,sans-serif;font-size:16px}
+.arch small{font-size:13px;opacity:.8}
+.new{font:600 13px Inter,sans-serif;color:var(--purple2);background:var(--redbg);border-radius:99px;padding:2px 8px;margin-left:6px}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+.pager button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--sheet);color:var(--ink);cursor:pointer}
+.pager button:hover:not(:disabled){border-color:var(--purple2)}
+.pager button:disabled{opacity:.4;cursor:default}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}.rail{position:static}}
+@media(max-width:600px){.logo{width:84px;height:84px}.item{grid-template-columns:36px minmax(0,1fr);gap:10px}.num{font-size:24px}.item.hot{padding:16px 12px}.item h3{font-size:19px}}
+@media(max-width:600px){.formbox{grid-template-columns:minmax(0,1fr)}.qr{width:100px;height:100px}}
+</style>
+</head>
+<body>
+
+<header class="head band">
+  <div class="headin">
+    <div class="logo"><img src="piper-tsa-logo.jpg" alt="Kansas TSA, Piper High School Chapter logo"></div>
+    <div>
+      <h1>Piper TSA Meeting Agendas</h1>
+      <p>Piper High School Chapter · Technology Student Association</p>
+    </div>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap">
+    <article class="sheet" id="sheet" aria-live="polite"></article>
+    <aside class="rail">
+      <h2>Archive</h2>
+      <p>Newest meeting on top. Tap any date to open it.</p>
+      <ul class="arch" id="arch"></ul>
+    </aside>
+  </div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+{
+/* ===== ADD NEW AGENDAS HERE =====
+   Put the newest meeting FIRST in this list. It becomes the default view
+   and the top of the archive. id = YYYY-MM-DD. */
+const AGENDAS = [
+  {
+    id: '2026-12-04',
+    date: 'Friday, December 4, 2026',
+    title: 'Chapter Meeting',
+    form: { url: 'https://forms.gle/36DCVyhwVjNQLsKj6',
+            title: 'Fill out the chapter sign-up form',
+            text: 'Roster, shirt size, craft show sign-up and competition choices are all in this one form. Type the link or scan the code.' },
+    items: [
+      { title: 'Craft show sign-ups', tag: 'Top priority', hot: true,
+        text: 'Working the craft show is what pays for our registrations, so this is the most important ask today.',
+        slots: [
+          { when: 'Today after school', what: 'Biggest need. Setup help.', top: true },
+          { when: 'Sat, Dec 5 · 6:00–8:30/9:00 AM', what: 'Tomorrow morning crew' }
+        ],
+        ask: 'Check your times in the <b>sign-up form</b> before you leave.' },
+      { title: 'Official chapter roster', tag: 'Sign in',
+        text: 'Get every member officially on the roster.',
+        ask: 'Everyone: add your <b>full name</b> and grade.' },
+      { title: 'T-shirt design', tag: 'Volunteer needed',
+        text: 'We need someone to start working on a design for this year’s chapter shirts.',
+        ask: 'Who wants to take the lead on the design?' },
+      { title: 'T-shirt sizes', tag: 'Sign in',
+        text: 'Collect sizes so shirts can get ordered.',
+        ask: 'Write down your <b>shirt size</b> next to your name.' },
+      { title: 'Meeting with state reps & officers', tag: 'Tuesday, Dec 8',
+        text: 'Verify that the meeting with the state representatives and officers is still on for next Tuesday, and confirm the time.',
+        ask: 'Update: I’ve emailed <b>Mr. Miller</b> but haven’t heard back yet. Time to be confirmed.' },
+      { title: 'Competition choices', tag: 'Sign in',
+        text: 'Get a list of the competitive events each student wants to do.',
+        ask: 'List the <b>events</b> you’re interested in, top choice first.' }
+    ],
+    note: 'Before you leave today: fill out the sign-up form (link at the top). It covers the roster, shirt size, competition choices and craft show sign-up.'
+  }
+];
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let doneMap = {};
+try { doneMap = JSON.parse(localStorage.getItem('tsaDone') || '{}'); } catch (e) {}
+const saveDone = () => { try { localStorage.setItem('tsaDone', JSON.stringify(doneMap)); } catch (e) {} };
+
+function current() {
+  const h = location.hash.slice(1);
+  const i = AGENDAS.findIndex(a => a.id === h);
+  return i < 0 ? 0 : i;
+}
+
+function render() {
+  const idx = current(), a = AGENDAS[idx];
+  const done = a.items.filter((_, j) => doneMap[a.id + ':' + j]).length;
+  $('#sheet').innerHTML = `
+    <div class="meta">
+      <div><div class="date">${esc(a.date)}</div><h2>${esc(a.title)}</h2></div>
+      <div class="prog">${done} of ${a.items.length} covered</div>
+    </div>
+    ${a.form ? `<div class="formbox"><div><h3>${esc(a.form.title)}</h3><p>${esc(a.form.text)}</p><a class="go" href="${esc(a.form.url)}" target="_blank" rel="noopener">${esc(a.form.url.replace(/^https?:\/\//, ''))}</a></div><div class="qr" id="qr"></div></div>` : ''}
+    <ol class="items">${a.items.map((it, j) => {
+      const key = a.id + ':' + j, on = !!doneMap[key];
+      return `<li class="item${it.hot ? ' hot' : ''}${on ? ' done' : ''}">
+        <div class="num">${j + 1}</div>
+        <div>
+          <h3>${esc(it.title)}${it.tag ? `<span class="tag${it.hot ? ' red' : ''}">${esc(it.tag)}</span>` : ''}</h3>
+          ${it.text ? `<p>${esc(it.text)}</p>` : ''}
+          ${it.slots ? `<div class="slots">${it.slots.map(s => `<div class="slot${s.top ? ' top' : ''}"><strong>${esc(s.when)}</strong><span>${esc(s.what)}</span></div>`).join('')}</div>` : ''}
+          ${it.ask ? `<div class="ask">${it.ask}</div>` : ''}
+          <label class="check"><input type="checkbox" id="c-${key}" data-k="${key}"${on ? ' checked' : ''}> Covered</label>
+        </div>
+      </li>`;
+    }).join('')}</ol>
+    ${a.note ? `<div class="note">${esc(a.note)}</div>` : ''}
+    <div class="pager">
+      <button id="newer"${idx === 0 ? ' disabled' : ''}>← Newer</button>
+      <button id="older"${idx === AGENDAS.length - 1 ? ' disabled' : ''}>Older →</button>
+    </div>`;
+  if (a.form && window.qrcode) { try { const q = qrcode(0, 'M'); q.addData(a.form.url); q.make(); $('#qr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 0 }); } catch (e) {} }
+  $('#arch').innerHTML = AGENDAS.map((g, j) =>
+    `<li><a href="#${g.id}"${j === idx ? ' aria-current="page"' : ''}><b>${esc(g.date)}${j === 0 ? '<span class="new">Latest</span>' : ''}</b><small>${esc(g.title)} · ${g.items.length} items</small></a></li>`).join('');
+  $('#newer').onclick = () => { location.hash = AGENDAS[idx - 1].id; };
+  $('#older').onclick = () => { location.hash = AGENDAS[idx + 1].id; };
+  document.querySelectorAll('.check input').forEach(cb => cb.onchange = () => {
+    if (cb.checked) doneMap[cb.dataset.k] = 1; else delete doneMap[cb.dataset.k];
+    saveDone(); render();
+  });
+}
+addEventListener('hashchange', () => { render(); window.scrollTo({ top: 0 }); });
+render();
+}
+</script>
+
+</body>
+</html>

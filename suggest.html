@@ -87,8 +87,7 @@ $('#meeting').onchange = showDate;
 
 try { $('#name').value = localStorage.getItem('tsaName') || ''; } catch (e) {}
 
-fetch('agendas.json?v=' + Date.now(), { cache: 'no-store' })
-  .then(r => r.json()).then(d => { agendas = d; fillMeetings(); })
+tsaLoadAgendas().then(d => { agendas = d; fillMeetings(); })
   .catch(() => fillMeetings());
 
 function say(msg, err) { const s = $('#status'); s.textContent = msg; s.className = 'status' + (err ? ' err' : ''); }

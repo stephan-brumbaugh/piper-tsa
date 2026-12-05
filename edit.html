@@ -8,51 +8,7 @@
 <title>Edit Piper TSA Agendas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light;--bg:#fff;--purple:#5b2a9e;--purple2:#6a35b5;--tint:#f5effd;--ink:#1d1a24;--muted:#5f5a6b;--line:#e3dcef;--bad:#b42318}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Archivo,Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
-.band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.head{border-top:6px solid var(--purple2);border-bottom:1px solid var(--line);padding-block:20px}
-.headin,.wrap{max-width:920px;margin:0 auto}
-.headin{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.headin img{width:64px;height:64px;object-fit:contain}
-.head h1{font-size:clamp(26px,4vw,36px);color:var(--purple2)}
-.head a{color:var(--purple2);font-weight:600;font-size:15px}
-.wrap{padding-block:24px 64px;display:grid;gap:20px}
-.panel{border:1px solid var(--line);border-radius:14px;padding:20px}
-.panel h2{font-size:20px;margin-bottom:12px}
-.hint{color:var(--muted);font-size:14px;margin:4px 0 0}
-label{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
-input[type=text],input[type=date],input[type=url],input[type=password],textarea,select{width:100%;font:16px Inter,sans-serif;padding:10px 12px;border:1px solid #cfc6de;border-radius:10px;background:#fff;color:var(--ink)}
-input:focus,textarea:focus,select:focus{outline:2px solid var(--purple2);outline-offset:1px;border-color:var(--purple2)}
-textarea{min-height:70px;resize:vertical}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.field{margin-bottom:14px}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.inline{display:flex;align-items:center;gap:8px;font-weight:500;font-size:15px;margin:0}
-.inline input{width:20px;height:20px;accent-color:var(--purple2)}
-button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
-button:hover{border-color:var(--purple2)}
-button.primary{background:var(--purple2);border-color:var(--purple2);color:#fff}
-button.primary:hover{background:var(--purple)}
-button.danger{color:var(--bad)}
-button.small{min-height:36px;padding:0 10px;font-size:14px}
-button:disabled{opacity:.5;cursor:default}
-.item{border:1px solid var(--line);border-left:4px solid var(--purple2);border-radius:12px;padding:16px;margin-bottom:14px;background:#fff}
-.item.hot{background:var(--tint)}
-.itemhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
-.itemhead h3{font-size:18px;color:var(--purple2)}
-.slot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto auto;gap:8px;align-items:center;margin-bottom:8px}
-.status{padding:12px 14px;border-radius:10px;background:var(--tint);font-size:15px}
-.status.err{background:#fdecea;color:var(--bad)}
-.status:empty{display:none}
-.sticky{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);padding-block:12px;margin-top:8px}
-details summary{cursor:pointer;font-weight:600;color:var(--purple2)}
-ol{padding-left:20px;margin:8px 0 0}
-@media(max-width:600px){.slot{grid-template-columns:minmax(0,1fr) auto}.slot input[type=text]{grid-column:1/-1}}
-</style>
+<link rel="stylesheet" href="tools.css">
 </head>
 <body>
 <header class="head band">
@@ -69,26 +25,16 @@ ol{padding-left:20px;margin:8px 0 0}
   <div class="wrap">
 
     <section class="panel" id="keyPanel">
-      <h2>1. Connect to GitHub</h2>
+      <h2>1. Advisor passcode</h2>
       <div class="field">
-        <label for="token">GitHub access token</label>
-        <input type="password" id="token" autocomplete="off" placeholder="github_pat_…">
-        <p class="hint">Needed only to save. It stays in this browser and is sent only to GitHub.</p>
+        <label for="token">Passcode</label>
+        <input type="password" id="token" autocomplete="current-password">
+        <p class="hint">The same passcode you use on the approval page. Students suggest items on the <a href="suggest.html">suggestion page</a> instead.</p>
       </div>
       <div class="row">
-        <label class="inline"><input type="checkbox" id="remember"> Remember on this device</label>
-        <button class="small" id="forget">Forget token</button>
+        <label class="inline"><input type="checkbox" id="remember" checked> Remember on this device</label>
+        <button class="small" id="forget">Forget passcode</button>
       </div>
-      <details style="margin-top:12px">
-        <summary>How to get a token (one time, about 2 minutes)</summary>
-        <ol>
-          <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a>.</li>
-          <li>Name it "Piper TSA agendas" and pick an expiration date.</li>
-          <li>Under <b>Repository access</b>, choose <b>Only select repositories</b> and pick <b>piper-tsa</b>.</li>
-          <li>Under <b>Permissions → Repository permissions</b>, set <b>Contents</b> to <b>Read and write</b>.</li>
-          <li>Click <b>Generate token</b>, copy it, and paste it above.</li>
-        </ol>
-      </details>
     </section>
 
     <section class="panel">
@@ -135,38 +81,26 @@ ol{padding-left:20px;margin:8px 0 0}
   </div>
 </main>
 
+<script src="config.js"></script>
+<script src="api.js"></script>
 <script>
 {
-const OWNER = 'stephan-brumbaugh', REPO = 'piper-tsa', PATH = 'agendas.json', BRANCH = 'main';
-const API = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${PATH}`;
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let agendas = [], editingId = null, items = [];
 
-// ---- token ----
-try { const t = localStorage.getItem('tsaToken'); if (t) { $('#token').value = t; $('#remember').checked = true; } } catch (e) {}
+// ---- passcode ----
+try { const t = localStorage.getItem('tsaPass'); if (t) { $('#token').value = t; } } catch (e) {}
 const token = () => $('#token').value.trim();
-$('#forget').onclick = () => { $('#token').value = ''; $('#remember').checked = false; try { localStorage.removeItem('tsaToken'); } catch (e) {} say('Token removed from this browser.'); };
-function keepToken() { try { if ($('#remember').checked && token()) localStorage.setItem('tsaToken', token()); else localStorage.removeItem('tsaToken'); } catch (e) {} }
+$('#forget').onclick = () => { $('#token').value = ''; try { localStorage.removeItem('tsaPass'); } catch (e) {} say('Passcode removed from this browser.'); };
+function keepToken() { try { if ($('#remember').checked && token()) localStorage.setItem('tsaPass', token()); else localStorage.removeItem('tsaPass'); } catch (e) {} }
 
 function say(msg, err) { const s = $('#status'); s.textContent = msg; s.className = 'status' + (err ? ' err' : ''); }
 
-// ---- base64 for UTF-8 ----
-const enc = str => { const b = new TextEncoder().encode(str); let s = ''; b.forEach(x => s += String.fromCharCode(x)); return btoa(s); };
-const dec = b64 => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\n/g, '')), c => c.charCodeAt(0)));
-
-async function ghGet() {
-  const r = await fetch(API + '?ref=' + BRANCH + '&t=' + Date.now(), { headers: { Authorization: 'Bearer ' + token(), Accept: 'application/vnd.github+json' }, cache: 'no-store' });
-  if (r.status === 401) throw new Error('GitHub did not accept the token. Check that it was copied fully and has not expired.');
-  if (r.status === 404) throw new Error('GitHub could not find the agendas file with this token. Make sure the token has access to the piper-tsa repository.');
-  if (!r.ok) throw new Error('GitHub error ' + r.status + '.');
-  const j = await r.json();
-  return { sha: j.sha, data: JSON.parse(dec(j.content)) };
-}
 
 async function load() {
   try {
-    if (token()) { agendas = (await ghGet()).data; }
+    if (token()) { agendas = (await tsaCall({ action: 'agendas', pass: token() })).agendas; keepToken(); }
     else { const r = await fetch('agendas.json?v=' + Date.now(), { cache: 'no-store' }); agendas = await r.json(); }
   } catch (e) { say(e.message, true); try { const r = await fetch('agendas.json?v=' + Date.now()); agendas = await r.json(); } catch (_) { agendas = []; } }
   agendas.sort((a, b) => b.id.localeCompare(a.id));
@@ -279,33 +213,17 @@ function build() {
   return a;
 }
 
-async function commit(mutate, message) {
-  if (!token()) throw new Error('Paste your GitHub access token in step 1 first.');
-  keepToken();
-  const { sha, data } = await ghGet();
-  const next = mutate(data).sort((x, y) => y.id.localeCompare(x.id));
-  const r = await fetch(API, {
-    method: 'PUT',
-    headers: { Authorization: 'Bearer ' + token(), Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' },
-    body: JSON.stringify({ message, content: enc(JSON.stringify(next, null, 2) + '\n'), sha, branch: BRANCH })
-  });
-  if (r.status === 409) throw new Error('Someone else just saved a change. Click Save again.');
-  if (r.status === 403 || r.status === 404) throw new Error('GitHub refused to save. Make sure the token has Contents set to Read and write for piper-tsa.');
-  if (!r.ok) throw new Error('GitHub error ' + r.status + ' while saving.');
-  agendas = next;
-}
 
 $('#save').onclick = async () => {
   const btn = $('#save'); btn.disabled = true; say('Saving…');
   try {
     const a = build();
-    let id = a.id;
-    await commit(data => {
-      const rest = data.filter(x => x.id !== editingId);
-      if (rest.some(x => x.id === id)) { let n = 2; while (rest.some(x => x.id === a.id + '-' + n)) n++; id = a.id + '-' + n; }
-      a.id = id;
-      return rest.concat(a);
-    }, (editingId ? 'Update' : 'Add') + ' agenda for ' + a.date);
+    if (!token()) throw new Error('Type your passcode in step 1 first.');
+    keepToken();
+    const j = await tsaCall({ action: 'save', pass: token(), agenda: a, replaceId: editingId });
+    const id = j.id;
+    a.id = id;
+    agendas = agendas.filter(x => x.id !== editingId && x.id !== id).concat(a).sort((x, y) => y.id.localeCompare(x.id));
     editingId = id; fillPick(id); $('#del').disabled = false;
     say('Saved! The website updates in about 1–2 minutes. Refresh the agenda page after that.');
   } catch (e) { say(e.message, true); }
@@ -319,7 +237,8 @@ $('#del').onclick = async () => {
   delArmed = false; $('#del').textContent = 'Delete this agenda'; say('Deleting…');
   try {
     const gone = agendas.find(x => x.id === editingId);
-    await commit(data => data.filter(x => x.id !== editingId), 'Delete agenda for ' + (gone ? gone.date : editingId));
+    await tsaCall({ action: 'delete', pass: token(), id: editingId });
+    agendas = agendas.filter(x => x !== gone);
     fillPick(); startNew(); say('Deleted. The website updates in about 1–2 minutes.');
   } catch (e) { say(e.message, true); }
 };

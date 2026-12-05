@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="piper-tsa-logo.jpg">
+<title>Approve Agenda Suggestions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tools.css">
+</head>
+<body>
+<header class="head band">
+  <div class="headin">
+    <img src="piper-tsa-logo.jpg" alt="Piper TSA logo">
+    <div>
+      <h1>Approve Suggestions</h1>
+      <a href="./">← Agendas</a> &nbsp;·&nbsp; <a href="edit.html">Full agenda editor</a>
+    </div>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap">
+    <section class="panel" id="login">
+      <h2>Advisor passcode</h2>
+      <form class="row" id="lf">
+        <input type="password" id="pass" autocomplete="current-password" style="flex:1 1 220px" aria-label="Advisor passcode">
+        <button class="primary" type="submit">Open</button>
+      </form>
+      <label class="inline" style="margin-top:12px"><input type="checkbox" id="remember" checked> Remember on this device</label>
+    </section>
+
+    <section class="panel" id="main" hidden>
+      <div class="row" style="justify-content:space-between">
+        <h2 style="margin:0">Waiting for approval</h2>
+        <div class="row">
+          <button class="small" id="refresh">Refresh</button>
+          <button class="small" id="logout">Sign out</button>
+        </div>
+      </div>
+      <p class="hint">Fix wording if you want, then Approve to add it to the end of that meeting's agenda. It shows on the site about 1–2 minutes later.</p>
+      <div id="list"></div>
+    </section>
+
+    <p class="status" id="status" role="status"></p>
+  </div>
+</main>
+
+<script src="config.js"></script>
+<script src="api.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s), esc = window.tsaEsc;
+let pass = '', pending = [];
+function say(msg, err) { const s = $('#status'); s.textContent = msg; s.className = 'status' + (err ? ' err' : ''); }
+
+try { const p = localStorage.getItem('tsaPass'); if (p) { $('#pass').value = p; } } catch (e) {}
+
+async function open() {
+  pass = $('#pass').value.trim();
+  if (!pass) return say('Type the passcode.', true);
+  say('Checking…');
+  try {
+    const j = await tsaCall({ action: 'pending', pass });
+    try { if ($('#remember').checked) localStorage.setItem('tsaPass', pass); else localStorage.removeItem('tsaPass'); } catch (e) {}
+    pending = j.pending; $('#login').hidden = true; $('#main').hidden = false; draw(); say('');
+  } catch (err) { say(err.message, true); }
+}
+$('#lf').addEventListener('submit', e => { e.preventDefault(); open(); });
+$('#refresh').onclick = open;
+$('#logout').onclick = () => { try { localStorage.removeItem('tsaPass'); } catch (e) {} pass = ''; $('#pass').value = ''; $('#main').hidden = true; $('#login').hidden = false; say(''); };
+
+function draw() {
+  if (!pending.length) { $('#list').innerHTML = '<p class="empty">Nothing waiting. You\'re all caught up.</p>'; return; }
+  const groups = {};
+  pending.slice().sort((a, b) => a.date.localeCompare(b.date) || a.at.localeCompare(b.at)).forEach(p => (groups[p.date] = groups[p.date] || []).push(p));
+  $('#list').innerHTML = Object.keys(groups).map(d => `
+    <h3 class="groupdate">${esc(tsaLongDate(d))}</h3>
+    ${groups[d].map(p => `
+      <div class="card" data-sid="${esc(p.sid)}">
+        <div class="meta">From <b>${esc(p.name)}</b> · ${esc(new Date(p.at).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }))}</div>
+        <div class="field"><label>Item</label><input type="text" data-f="title" value="${esc(p.item.title)}"></div>
+        <div class="field"><label>Details</label><textarea data-f="text">${esc(p.item.text)}</textarea></div>
+        <div class="field"><label>What members should do</label><input type="text" data-f="ask" value="${esc(p.item.ask)}"></div>
+        <div class="row">
+          <button class="primary" data-act="approve">Approve</button>
+          <button class="danger" data-act="reject">Reject</button>
+        </div>
+      </div>`).join('')}`).join('');
+}
+
+$('#list').addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const card = b.closest('.card'), sid = card.dataset.sid;
+  const get = f => card.querySelector(`[data-f="${f}"]`).value;
+  card.querySelectorAll('button').forEach(x => x.disabled = true);
+  say(b.dataset.act === 'approve' ? 'Approving…' : 'Rejecting…');
+  try {
+    if (b.dataset.act === 'approve') {
+      if (!get('title').trim()) throw new Error('The item needs a title.');
+      await tsaCall({ action: 'approve', pass, sid, item: { title: get('title'), text: get('text'), ask: get('ask') } });
+      say('Approved. It will show on the agenda in about 1–2 minutes.');
+    } else {
+      await tsaCall({ action: 'reject', pass, sid });
+      say('Rejected.');
+    }
+    pending = pending.filter(p => p.sid !== sid); draw();
+  } catch (err) { say(err.message, true); card.querySelectorAll('button').forEach(x => x.disabled = false); }
+});
+
+if ($('#pass').value) open();
+}
+</script>
+</body>
+</html>

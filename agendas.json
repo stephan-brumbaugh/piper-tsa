@@ -6,6 +6,7 @@
     "items": [
       {
         "title": "Meet with state officers",
+        "hot": true,
         "text": "Discuss the setup and founding of our chapter",
         "ask": "Come ready to listen and learn"
       }
